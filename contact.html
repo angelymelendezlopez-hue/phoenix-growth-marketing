@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; Request a Quote | Phoenix Growth Marketing</title>
+  <meta name="description" content="Request a quote from Phoenix Growth Marketing LLC for remote virtual assistant and administrative support. Do not send passwords or card numbers through this form.">
+  <link rel="canonical" href="/contact.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="logo.svg" width="36" height="36" alt="">
+        <span class="brand-text">Phoenix Growth Marketing</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a class="nav-cta" href="contact.html#quote" aria-current="page">Request a Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1>Request a Quote</h1>
+        <p class="lede">Tell us about your administrative support needs. Phoenix Growth Marketing LLC will follow up with a written quote in USD when we can help.</p>
+      </div>
+    </header>
+
+    <section class="section section-tight" id="quote">
+      <div class="container">
+        <div class="split split-2">
+          <div>
+            <h2 class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">How to reach us</h2>
+            <p><strong>Email &amp; phone:</strong> A working domain-based support email and phone number will be published here after the owner confirms them. Until then, use this form.</p>
+            <div class="warning-box" style="margin:1rem 0 1.5rem">
+              <strong>Do not send</strong> passwords, payment card numbers, bank account details, government ID numbers, or confidential client data through this form. Share only what is needed to prepare a quote.
+            </div>
+            <p>Related reading: <a href="pricing.html">Pricing &amp; Quotes</a>, <a href="privacy.html">Privacy Policy</a>.</p>
+          </div>
+
+          <div>
+            <div id="form-success" class="form-alert success" tabindex="-1">
+              Thank you. Your quote request was received. We will respond using the email you provided.
+            </div>
+            <div id="form-error" class="form-alert error" tabindex="-1">
+              Something went wrong sending your request. Please try again in a moment.
+            </div>
+
+            <form
+              id="quote-form"
+              class="form"
+              name="quote"
+              method="POST"
+              action="#"
+              novalidate
+            >
+              <p class="hp-field">
+                <label>Don’t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+              </p>
+
+              <div class="form-row">
+                <label for="name">Full name <span aria-hidden="true">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" required maxlength="120">
+              </div>
+
+              <div class="form-row">
+                <label for="business">Business name <span aria-hidden="true">*</span></label>
+                <input id="business" name="business" type="text" autocomplete="organization" required maxlength="160">
+              </div>
+
+              <div class="form-row">
+                <label for="email">Work email <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="160">
+              </div>
+
+              <div class="form-row">
+                <label for="phone">Phone <span class="hint">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+              </div>
+
+              <div class="form-row">
+                <label for="service">Service interest <span aria-hidden="true">*</span></label>
+                <select id="service" name="service" required>
+                  <option value="">Select one</option>
+                  <option value="inbox">Inbox organization &amp; draft replies</option>
+                  <option value="calendar">Calendar scheduling</option>
+                  <option value="data-entry">Data entry</option>
+                  <option value="documents">Document formatting</option>
+                  <option value="multiple">More than one / not sure</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="summary">Project summary <span aria-hidden="true">*</span></label>
+                <textarea id="summary" name="summary" required maxlength="4000" placeholder="Describe the tasks, tools, and approximate volume of work."></textarea>
+                <p class="hint">Keep passwords and payment details out of this field.</p>
+              </div>
+
+              <div class="form-row">
+                <label for="timeline">Preferred timeline <span class="hint">(optional)</span></label>
+                <input id="timeline" name="timeline" type="text" maxlength="200" placeholder="e.g., start within two weeks">
+              </div>
+
+              <p class="hint">Spam protection: this form includes a honeypot field. On Render, submissions are sent through the form endpoint set in <code>config.js</code> (Formspree or FormSubmit).</p>
+
+              <button class="btn btn-primary" type="submit">Send quote request</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Phoenix Growth Marketing</p>
+        <p class="footer-legal">Phoenix Growth Marketing LLC</p>
+        <p>Remote virtual assistant and administrative support for U.S. small businesses.</p>
+        <p>Contact: use the <a href="contact.html#quote">quote form</a>. A domain-based support email will appear here once confirmed for launch.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="pricing.html">Pricing &amp; Quotes</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Policies</p>
+        <ul class="footer-links">
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="cancellation-refund.html">Cancellation &amp; Refund</a></li>
+          <li><a href="service-delivery.html">Service Delivery</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="y"></span> Phoenix Growth Marketing LLC. All rights reserved.</p>
+    </div>
+  </footer>
+  <script src="config.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="form.js" defer></script>
+</body>
+</html>
