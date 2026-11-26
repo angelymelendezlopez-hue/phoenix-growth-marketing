@@ -1,10 +1,8 @@
-/* Site config — set formEndpoint before go-live so quote requests are delivered. */
+/* Site config — FormSubmit delivers quote requests to the business inbox. */
 window.SITE_CONFIG = {
   /**
-   * Free form backends that work on Render Static Sites:
-   * - Formspree:  https://formspree.io/f/xxxxxxxx
-   * - FormSubmit: https://formsubmit.co/support@yourdomain.com
-   * Leave empty for local preview only (simulated success).
+   * FormSubmit (free). First submission sends an activation email to this address —
+   * open that email and confirm once so live quote requests are delivered.
    */
-  formEndpoint: ""
+  formEndpoint: "https://formsubmit.co/ajax/support@digitalphoenix.store"
 };

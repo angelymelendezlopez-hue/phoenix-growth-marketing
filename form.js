@@ -45,32 +45,11 @@
       return;
     }
 
-    var host = window.location.hostname;
-    var isLocal =
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      window.location.protocol === "file:";
-
-    // Local preview without a configured endpoint
-    if (isLocal && !endpoint) {
-      setBusy(true);
-      window.setTimeout(function () {
-        show(success);
-        form.reset();
-        setBusy(false);
-        if (success) {
-          success.setAttribute("tabindex", "-1");
-          success.focus();
-        }
-      }, 400);
-      return;
-    }
-
     if (!endpoint) {
       show(error);
       if (error) {
         error.textContent =
-          "Quote form is not connected yet. Set formEndpoint in config.js (Formspree or FormSubmit), then redeploy.";
+          "Quote form is not connected yet. Please email support@digitalphoenix.store.";
         error.setAttribute("tabindex", "-1");
         error.focus();
       }
@@ -79,7 +58,9 @@
 
     var data = new FormData(form);
     data.delete("bot-field");
-    data.delete("form-name");
+    data.append("_subject", "New quote request — Phoenix Growth Marketing");
+    data.append("_template", "table");
+    data.append("_captcha", "false");
 
     setBusy(true);
 
@@ -89,7 +70,12 @@
       headers: { Accept: "application/json" }
     })
       .then(function (res) {
-        if (!res.ok) throw new Error("Request failed");
+        return res.json().then(function (body) {
+          if (!res.ok) throw new Error((body && body.message) || "Request failed");
+          return body;
+        });
+      })
+      .then(function () {
         show(success);
         form.reset();
         if (success) {
@@ -101,7 +87,7 @@
         show(error);
         if (error) {
           error.textContent =
-            "Something went wrong sending your request. Please try again in a moment.";
+            "Something went wrong sending your request. Please email support@digitalphoenix.store or try again.";
           error.setAttribute("tabindex", "-1");
           error.focus();
         }
