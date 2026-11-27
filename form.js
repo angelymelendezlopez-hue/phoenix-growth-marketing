@@ -58,9 +58,14 @@
 
     var data = new FormData(form);
     data.delete("bot-field");
-    data.append("_subject", "New quote request — Phoenix Growth Marketing");
+    var subjectField = form.querySelector('[name="subject"]');
+    var subjectText =
+      (subjectField && subjectField.value.trim()) ||
+      "New quote request — Phoenix Growth Marketing";
+    data.append("_subject", subjectText);
     data.append("_template", "table");
     data.append("_captcha", "false");
+    data.append("_replyto", (form.querySelector('[name="email"]') || {}).value || "");
 
     setBusy(true);
 
