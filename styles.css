@@ -628,6 +628,54 @@ a:hover {
   color: rgba(255, 255, 255, 0.65);
 }
 
+.footer-payments,
+.footer-social {
+  margin-top: 1.25rem;
+}
+
+.payment-note {
+  font-size: 0.875rem !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  max-width: 36rem;
+}
+
+.payment-logos {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.payment-logos img {
+  display: block;
+  height: 28px;
+  width: auto;
+  background: #fff;
+  border-radius: 4px;
+}
+
+.pay-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 0.65rem;
+  border-radius: 4px;
+  background: #fff;
+  color: #07343c;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.business-activity {
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+}
+
 /* Mobile nav */
 @media (max-width: 860px) {
   .nav-toggle {
